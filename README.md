@@ -195,11 +195,17 @@ référence. Problèmes connus :
 - `Swarm::GetDeviation` divise par zéro si aucun score n'est fini ;
 - `swarm_loop` libère avec `delete` un tableau alloué par `new[]` ;
 - l'EKF met la covariance à jour sous la forme simple `R = Rp - K H Rp`, sans forme de Joseph ni forme racine carrée ;
+- `Discrete_Approximation_CD_Model::Get_Linear_Parameters` compose les jacobiennes des sous-pas dans l'ordre
+  inverse (`F *= Jx[i]`). C'est sans effet pour α = 1, la valeur retenue pour l'EKF dans la thèse, mais la
+  linéarisation est fausse pour α > 1 ;
 - les paramètres inconnus sont repérés par arithmétique de pointeurs sur `H_Param` ;
 - `mpi_communicator` lit l'adresse IP et le nombre de CPU par des commandes shell (`ifconfig`, `/proc/cpuinfo`) ;
 - `EKFSW` et `MOMSW` dupliquent une partie du code (`common/`, `probe/image.h`).
 
 ## Équivalents modernes
+
+Le dossier [`modern/`](modern/) contient le début d'une réimplémentation en C++23 + Eigen : l'EKF, la
+discrétisation RK4 et le modèle de l'hippocampe, avec des tests.
 
 Pour réutiliser la méthode aujourd'hui, ces bibliothèques maintenues couvrent les mêmes briques :
 
