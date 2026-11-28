@@ -1,0 +1,22 @@
+# Ancien contrôle de version (SVN)
+.svn/
+
+# Fichiers d'éditeur / IDE
+semantic.cache
+*~
+\#*\#
+.gdb_history
+
+# Objets et binaires compilés
+*.o
+*.a
+*.so
+*.dylib
+bin/
+build/
+
+# Fichiers générés par CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile

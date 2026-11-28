@@ -1,0 +1,76 @@
+# data file for the Fltk User Interface Designer (fluid)
+version 1.0108 
+header_name {.h} 
+code_name {.cxx}
+class Swarm_UI {open
+} {
+  Function {Swarm_UI()} {open
+  } {
+    Fl_Window first_window {open selected
+      xywh {311 98 632 411} type Double resizable
+      code0 {\#include "gnuplot_i.h"} visible
+    } {
+      Fl_Group {} {
+        label {Swarm visualization} open
+        xywh {0 20 615 380}
+        code1 {gpc=gnuplot_init();}
+      } {
+        Fl_Value_Slider seuil {
+          label Seuil
+          xywh {495 40 65 305} color 17 selection_color 50 labelsize 10 align 16
+          code0 {\#include "tools.h"}
+        }
+        Fl_Button {} {
+          label select
+          callback {/*
+if(file_to_plot_swarm!=NULL)
+{
+	sort_swarm(file_to_plot_swarm,DATA);
+	int N=DATA.size();
+	int D=DATA[0].size();
+	seuil->maximum(DATA[N-1][D-1]);
+	seuil->minimum(DATA[0][D-1]);
+	seuil->value((DATA[N-1][D-1]+DATA[0][D-1])/2.);
+	seuil->redraw();
+}
+else
+	cout<<"no file loaded"<<endl;
+*/}
+          xywh {480 350 100 20}
+        }
+        Fl_Button {} {
+          label plot
+          callback {/*
+int D=Dimension;
+double s=seuil->value();
+int N=DATA.size();
+int i=N-1 , j;
+
+ofstream file("pos_selected.dat");
+while (DATA[i][D]>= s){
+	for(j=0;j<D;j++)
+		file<<DATA[i][j]<<'\\t';
+	file<<endl;
+	i--;
+	if (i==0) break;
+}
+file.close();
+plot_swarm("pos_selected.dat",0);
+*/}
+          xywh {480 375 100 20}
+        }
+      }
+      Fl_Box swarm_wgt {
+        xywh {40 83 315 272} box DOWN_BOX color 166 align 1
+        code0 {\#include "swarm_widget.h"}
+        class Swarm_Widget
+      }
+    }
+  }
+  Function {show(int argc,char **argv)} {open
+  } {
+    code {first_window->show(argc,argv);} {}
+  }
+  decl {gnuplot_ctrl    *   gpc;} {}
+  decl {vector<vector<double> > DATA;} {}
+} 

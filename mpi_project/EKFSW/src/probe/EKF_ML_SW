@@ -1,0 +1,109 @@
+# data file for the Fltk User Interface Designer (fluid)
+version 1.0108 
+header_name {.h} 
+code_name {.cxx}
+class EKF_ML_SW_UI {open
+} {
+  Function {EKF_ML_SW_UI()} {open
+  } {
+    Fl_Window main_window {open
+      xywh {6 50 1000 566} type Double
+      code0 {Project_Directory=".";} visible
+    } {
+      Fl_Tabs {} {
+        xywh {25 25 525 500} box FLAT_BOX
+      } {
+        Fl_Group {} {
+          label Hippocamp
+          xywh {30 55 520 470} labelsize 12 align 33 hide
+        } {
+          Fl_Group hippo_w {open
+            xywh {35 65 505 360} box FLAT_BOX color 51
+            code0 {\#include "hippo_widget.h"}
+            class Hippo_Widget
+          } {}
+          Fl_Button {} {
+            label simulate
+            callback {cout<<"simulation"<<endl;}
+            xywh {425 465 80 20} box THIN_UP_BOX labelsize 12
+          }
+          Fl_Input sim_outfile {
+            label {file :}
+            xywh {260 465 120 20} labelsize 12 textsize 11
+          }
+          Fl_Value_Input {} {
+            label {T:}
+            xywh {140 465 50 20} labelsize 12 textsize 11
+          }
+        }
+        Fl_Group {} {
+          label {Import Data} open
+          xywh {30 55 520 470} labelsize 12 hide
+        } {
+          Fl_Group import_w {open
+            xywh {30 75 508 123} box ENGRAVED_BOX color 47
+            code0 {\#include "import_data_widget.h"}
+            class Import_Data_Widget
+          } {}
+          Fl_Button {} {
+            label Cut
+            callback {import_w->Cut(((Project_Directory+"/")+file_cut->value()).c_str());}
+            xywh {360 210 80 20} box THIN_UP_BOX labelsize 12
+          }
+          Fl_Input file_cut {
+            label {file :}
+            callback {cout<<"simulation"<<endl;}
+            xywh {225 210 120 20} labelsize 12 textsize 11
+          }
+          Fl_Group signal_w {open
+            xywh {50 270 470 220}
+            code0 {\#include "signal_widget.h"}
+            class Signal_Widget
+          } {}
+        }
+        Fl_Group {} {
+          label {Swarm Analyse} open
+          xywh {30 55 520 470} labelsize 12 hide
+        } {}
+        Fl_Group {} {
+          label {The model}
+          xywh {30 55 520 470}
+        } {
+          Fl_Group {} {open
+            image {../../../MCMAP_SW/src/probe/model.gif} xywh {30 100 515 355} box DOWN_BOX align 16
+          } {}
+        }
+      }
+      Fl_Group select_w {
+        label {select signal} open
+        xywh {570 25 415 210} box EMBOSSED_BOX color 25 labelsize 12
+        code0 {\#include "select_signal_widget.h"}
+        class Select_Signal_Widget
+      } {}
+      Fl_Group swarm_param_w {
+        label {Swarm Algorithm} open
+        xywh {570 265 410 260} box EMBOSSED_BOX color 17 labelsize 12
+        code0 {\#include "swarm_parameters_widget.h"}
+        code1 {swarm_param_w->Add("A",0.,50.);}
+        code2 {swarm_param_w->Add("B",0.,50.);}
+        code3 {swarm_param_w->Add("G",0.,50.);}
+        class Swarm_Parameters_Widget
+      } {}
+      Fl_Button {} {
+        label save
+        callback {cout<<"hello"<<endl;}
+        xywh {30 530 90 20} box THIN_UP_BOX labelsize 12
+      }
+      Fl_Button {} {
+        label load
+        callback {cout<<"hello"<<endl;} selected
+        xywh {145 530 90 20} box THIN_UP_BOX labelsize 12
+      }
+    }
+  }
+  Function {show(int argc,char **argv)} {open
+  } {
+    code {main_window->show(argc,argv);} {}
+  }
+  decl {string Project_Directory;} {}
+} 

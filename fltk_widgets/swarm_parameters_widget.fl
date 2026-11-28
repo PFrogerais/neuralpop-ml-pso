@@ -1,0 +1,40 @@
+# data file for the Fltk User Interface Designer (fluid)
+version 1.0108 
+header_name {.h} 
+code_name {.cxx}
+widget_class Swarm_Parameters_Widget {open
+  xywh {64 50 410 260} type Double visible position_relative
+} {
+  Fl_Check_Browser {} {
+    callback {cout<<"hello"<endl;}
+    xywh {25 15 135 145} type Multi labelsize 12 when 4 textsize 12
+  }
+  Fl_Value_Input Min {
+    label Min
+    callback {cout<<"hello"<endl;}
+    xywh {75 165 85 20} labelsize 12 textsize 12
+  }
+  Fl_Value_Input Max {
+    label Max
+    callback {cout<<"hello"<endl;}
+    xywh {75 190 85 20} labelsize 12 textsize 12
+  }
+  Fl_Value_Input Deviation {
+    label Deviation
+    xywh {260 150 60 20} labelsize 12 textsize 12
+  }
+  Fl_Value_Input itmax {
+    label iterations
+    xywh {260 120 60 20} labelsize 12 textsize 12
+  }
+  Fl_Value_Input Advisors {
+    label Advisors
+    xywh {260 90 60 20} labelsize 12 textsize 12
+  }
+  Fl_Value_Input Particles {
+    label Particles
+    xywh {260 60 60 20} labelsize 12 textsize 12
+  }
+  decl {Swarm_Parameters Parameters;} {selected public
+  }
+} 
