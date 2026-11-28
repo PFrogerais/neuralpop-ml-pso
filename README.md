@@ -1,5 +1,7 @@
 # neuralpop-ml-pso
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24638003.svg)](https://doi.org/10.5281/zenodo.24638003)
+
 Code de calcul de la thèse de doctorat :
 
 > **Paul Frogerais**, *Modélisation et identification en épilepsie : De la dynamique des populations neuronales aux signaux EEG*,
@@ -211,7 +213,10 @@ Pour réutiliser la méthode aujourd'hui, ces bibliothèques maintenues couvrent
 
 ## Citation
 
-Merci de citer la thèse (voir [`CITATION.cff`](CITATION.cff)) :
+Merci de citer la thèse (voir [`CITATION.cff`](CITATION.cff)). Pour citer le code lui-même :
+Frogerais P. (2008). *neuralpop-ml-pso*. Zenodo. [doi:10.5281/zenodo.24638003](https://doi.org/10.5281/zenodo.24638003)
+
+La thèse :
 
 ```bibtex
 @phdthesis{frogerais2008,
